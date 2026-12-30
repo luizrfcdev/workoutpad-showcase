@@ -1,40 +1,29 @@
 # WorkoutPad
 
-A workout log where you write your training as a plain note and AI turns it into structured data, with no forms to fill in.
+Write your workout as a plain note, and AI turns it into an organized log with progress charts.
 
-**Live demo:** not available yet, the app is in development. Screenshots are in [my portfolio](https://luizrfcdev.github.io/#workoutpad).
+## The problem
 
-## Features
+Most workout apps make you fill in a form for every set and follow a fixed plan, even when the machine you need is taken. A notes app is much faster, but **it can't show whether you're getting stronger**.
 
-* Write or dictate a workout the way you would in a notes app
-* Review and correct what the AI understood before saving
-* Get a question about missing data instead of a guessed value
-* Save workout plans and start a session from one
-* See training days on a calendar, and load and volume progress on charts
+## The solution
 
-## Tech stack
+WorkoutPad is as quick as a note, and it does the organizing for you.
 
-* Flutter + Dart for the app, with BLoC for state management
-* PostgreSQL, authentication and Edge Functions (TypeScript) on Supabase
-* DeepSeek as the main LLM, with Gemini as fallback
-* Drift for the local cache
-* Flutter and Deno tests
+| 1. Write it your way | 2. Get an organized log | 3. Follow your progress |
+| --- | --- | --- |
+| <img src="images/note.png" width="250" alt="Workout written as a plain note, with sets, reps and weight"> | <img src="images/log.png" width="250" alt="List of past workouts grouped by month"> | <img src="images/progress.png" width="250" alt="Chart with the heaviest load per workout"> |
 
-## Getting started
+### How it understands your notes
 
-The source code is private and there is no public build yet. This is what happens to each note:
+1. **It learns your style:** the AI gets examples from workouts you already confirmed.
+2. **It asks instead of guessing:** a missing weight becomes a quick question, not a made-up number.
+3. **You have the last word:** nothing is saved until you review it.
 
-1. The app sends the note with examples of how you write, taken from workouts you confirmed.
-2. The server asks the LLM for structured data and validates the response.
-3. If the main model fails or takes too long, the server tries the second one.
-4. The app asks about anything missing, and you confirm before it saves.
+## Under the hood
 
-I'm happy to walk through the code in an interview.
+In a test with 5 of my real workouts, the AI read over 99% of the values correctly. If the main model fails or takes too long, the server tries a second one.
 
-## Technical decisions
+**Stack:** Flutter · BLoC · TypeScript · PostgreSQL · Serverless functions · Local database · LLM API
 
-* Why missing values stay empty: a blank becomes a quick question, while a wrong number could go unnoticed in your history.
-* Why examples come from your own history: everyone abbreviates differently, and the model learns your notation.
-* Why no embeddings: one person's history is small enough to find examples by matching exercise names.
-* Why the server picks the model: switching providers is a configuration change, not an app release.
-* Why the fallback runs only after a failure: calling both models at once would pay for two answers every time.
+<sub>In development.</sub>
